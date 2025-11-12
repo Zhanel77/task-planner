@@ -10,5 +10,29 @@
     <header>        
         <h1>Task Planner</h1>
     </header>
+    <main id="app" aria-live="polite">
+        <section id="task-input">
+            <h2>Add New Task</h2>
+            <form id="task-form">
+                <label for="task-name">Task Name:</label>
+                <input type="text" id="task-name" name="task-name" required>
+                
+                <label for="task-desc">Description:</label>
+                <textarea id="task-desc" name="task-desc"></textarea>
+                
+                <label for="task-due">Due Date:</label>
+                <input type="date" id="task-due" name="task-due">
+                
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <section id="task-list-section">
+            <h2>Task List</h2>
+            <ul id="task-list">
+                
+            </ul>
+        </section>
+    </main>
 </body>
 </html>
