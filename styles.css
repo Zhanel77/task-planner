@@ -235,3 +235,33 @@ footer {
   color: #ffffff;
   border-color: #2563eb;
 }
+
+#sort-panel {
+  margin: 0.5rem 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#sort-panel label {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+#sort-select,
+#sort-direction {
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#sort-select:focus,
+#sort-direction:focus {
+  outline: 2px solid #2563eb;
+  border-color: #2563eb;
+}
+

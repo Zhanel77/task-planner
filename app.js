@@ -3,6 +3,9 @@ const STORAGE_KEY = "task-planner:v1";
 // 1. Состояние 
 let tasks = loadTasks();
 let currentFilter = "all";
+let currentSort = "created"; // created | name | status
+let currentSortDir = "asc";  // asc | desc
+
 // 2. DOM-элементы 
 const form = document.getElementById("task-form");
 const nameInput = document.getElementById("task-name");
@@ -13,6 +16,9 @@ const counterSpan = document.getElementById("counter");
 const listSection = document.getElementById("task-list-section");
 const filtersContainer = document.getElementById("filters");
 const filterButtons = document.querySelectorAll(".filter-button");
+const sortSelect = document.getElementById("sort-select");
+const sortDirSelect = document.getElementById("sort-direction");
+
 
 // 3. Функции localStorage 
 
@@ -114,6 +120,31 @@ function render() {
     }
     // "all"
     return true;
+  });
+    // СОРТИРОВКА
+  visibleTasks.sort(function (a, b) {
+    if (currentSort === "name") {
+      // сортировка по имени
+      const n1 = a.name.toLowerCase();
+      const n2 = b.name.toLowerCase();
+      return currentSortDir === "asc" ? n1.localeCompare(n2) : n2.localeCompare(n1);
+    }
+
+    if (currentSort === "created") {
+      // по времени создания
+      return currentSortDir === "asc"
+        ? a.createdAt - b.createdAt
+        : b.createdAt - a.createdAt;
+    }
+
+    if (currentSort === "status") {
+      // по статусу (completed = 1, pending = 0)
+      const s1 = a.completed ? 1 : 0;
+      const s2 = b.completed ? 1 : 0;
+      return currentSortDir === "asc" ? s1 - s2 : s2 - s1;
+    }
+
+    return 0;
   });
 
   // Пустой список (с учётом фильтра)
@@ -220,6 +251,29 @@ function updateCounter() {
     total + " tasks | " + completed + " completed | " + pending + " pending";
 }
 
+function saveSortSettings() {
+  localStorage.setItem("taskSort", JSON.stringify({
+    sort: currentSort,
+    dir: currentSortDir
+  }));
+}
+
+function loadSortSettings() {
+  try {
+    const raw = localStorage.getItem("taskSort");
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    if (obj.sort) currentSort = obj.sort;
+    if (obj.dir) currentSortDir = obj.dir;
+
+    // обновим UI
+    sortSelect.value = currentSort;
+    sortDirSelect.value = currentSortDir;
+  } catch (e) {
+    console.error("Sort settings load error", e);
+  }
+}
+
 // 6. События 
 
 // отправка формы
@@ -267,5 +321,18 @@ filtersContainer.addEventListener("click", function (event) {
   render();
 });
 
+sortSelect.addEventListener("change", function () {
+  currentSort = sortSelect.value;
+  saveSortSettings();
+  render();
+});
+
+sortDirSelect.addEventListener("change", function () {
+  currentSortDir = sortDirSelect.value;
+  saveSortSettings();
+  render();
+});
+
 // ------------ 7. Первый рендер ------------
+loadSortSettings();
 render();
