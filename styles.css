@@ -207,3 +207,31 @@ footer {
   font-size: 0.85rem;
   color: #4b5563;
 }
+
+#filters {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-button {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+}
+
+.filter-button:hover {
+  background: #e5e7eb;
+}
+
+.filter-active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}

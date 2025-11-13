@@ -1,82 +1,91 @@
-const STORAGE_KEY = "task-planner-tasks";
-let tasks = loadTasks();
+const STORAGE_KEY = "task-planner:v1";
 
+// 1. Состояние 
+let tasks = loadTasks();
+let currentFilter = "all";
+// 2. DOM-элементы 
 const form = document.getElementById("task-form");
 const nameInput = document.getElementById("task-name");
 const descInput = document.getElementById("task-desc");
 const dueInput = document.getElementById("task-due");
-const list = documwnt.getElementById("task-list");
-const counter = document.getElementById("counter");
+const list = document.getElementById("task-list");
+const counterSpan = document.getElementById("counter");
 const listSection = document.getElementById("task-list-section");
+const filtersContainer = document.getElementById("filters");
+const filterButtons = document.querySelectorAll(".filter-button");
+
+// 3. Функции localStorage 
 
 function loadTasks() {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) return [];
-
-        return parsed;
-    } catch (e) {
-        console.error("Failed to load tasks:", e);
-        return [];
-    }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed;
+  } catch (e) {
+    console.error("Error loading tasks:", e);
+    return [];
+  }
 }
 
 function saveTasks() {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-    } catch (e) {
-        console.error("Failed to save tasks:", e);
-    }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  } catch (e) {
+    console.error("Error saving tasks:", e);
+  }
 }
 
+// 4. Операции над задачами 
+
 function addTask(name, desc, dueDate) {
-    const trimmedName = name.trim();
-    const trimmeddesc = desc.trim();
+  const trimmedName = name.trim();
+  const trimmedDesc = desc.trim();
 
-    if (!trimmedName) {
-        alert("Task name cannot be empty.");
-        return;
-    }
+  if (!trimmedName) {
+    alert("Task name cannot be empty.");
+    return;
+  }
 
-    const id = 
+  const id =
     typeof crypto !== "undefined" && crypto.randomUUID
-        ? crypto.randomUUID()
-        : String(Date.now() + Math.random());
+      ? crypto.randomUUID()
+      : String(Date.now() + Math.random());
 
-    const newTask = {
-        id: id,
-        name: trimmedName,
-        desc: trimmeddesc,
-        dueDate: dueDate || null,
-        completed: false,
-        createdAt: Date.now()
-    };
+  const newTask = {
+    id: id,
+    name: trimmedName,
+    desc: trimmedDesc,
+    dueDate: dueDate || null,
+    completed: false,
+    createdAt: Date.now()
+  };
 
-    tasks.push(newTask);
-    saveTasks();
-    render();
-    form.reset();
-    nameInput.focus();
-}    
+  tasks.push(newTask);
+  saveTasks();
+  render();
+  form.reset();
+  nameInput.focus();
+}
 
 function toggleTask(taskId) {
-    tasks = tasks.map(function (task) {
-        if ( task.id === taskId) {
-            return {
-                id: task.id,
-                name: task.name,
-                desc: task.desc,
-                dueDate: task.dueDate,
-                completed: !task.completed,
-                createdAt: task.createdAt
-            };
-        }
-        return task;
-    });
-    saveTasks();
-    render();
+  tasks = tasks.map(function (task) {
+    if (task.id === taskId) {
+      return {
+        id: task.id,
+        name: task.name,
+        desc: task.desc,
+        dueDate: task.dueDate,
+        completed: !task.completed,
+        createdAt: task.createdAt
+      };
+    }
+    return task;
+  });
+
+  saveTasks();
+  render();
 }
 
 function deleteTask(taskId) {
@@ -90,17 +99,37 @@ function deleteTask(taskId) {
   saveTasks();
   render();
 }
+// 5. Рендеринг
 
 function render() {
   list.innerHTML = "";
 
+  // Сначала фильтруем задачи по текущему фильтру
+  const visibleTasks = tasks.filter(function (task) {
+    if (currentFilter === "pending") {
+      return task.completed === false;
+    }
+    if (currentFilter === "completed") {
+      return task.completed === true;
+    }
+    // "all"
+    return true;
+  });
 
-  if (tasks.length === 0) {
+  // Пустой список (с учётом фильтра)
+  if (visibleTasks.length === 0) {
     let empty = listSection.querySelector(".empty-message");
     if (!empty) {
       empty = document.createElement("p");
       empty.className = "empty-message";
-      empty.textContent = "No tasks yet. Add your first task above.";
+      // Сообщение зависит от фильтра
+      if (currentFilter === "pending") {
+        empty.textContent = "No pending tasks.";
+      } else if (currentFilter === "completed") {
+        empty.textContent = "No completed tasks.";
+      } else {
+        empty.textContent = "No tasks yet. Add your first task above.";
+      }
       listSection.appendChild(empty);
     }
   } else {
@@ -110,15 +139,17 @@ function render() {
     }
   }
 
-  tasks.forEach(function (task) {
+  // Рендерим только visibleTasks
+  visibleTasks.forEach(function (task) {
     const li = document.createElement("li");
     li.className = "task-item";
     li.dataset.id = task.id;
+
     if (task.completed) {
       li.classList.add("task-completed");
     }
 
-    
+    // левая часть (чекбокс)
     const left = document.createElement("div");
     left.className = "task-left";
 
@@ -128,7 +159,7 @@ function render() {
     checkbox.checked = task.completed;
     left.appendChild(checkbox);
 
-   
+    // контент
     const content = document.createElement("div");
     content.className = "task-content";
 
@@ -158,7 +189,7 @@ function render() {
     metaP.textContent = metaText;
     content.appendChild(metaP);
 
-    
+    // правая часть (Удалить)
     const actions = document.createElement("div");
     actions.className = "task-actions";
 
@@ -167,7 +198,6 @@ function render() {
     deleteBtn.className = "task-delete";
     deleteBtn.textContent = "🗑";
     deleteBtn.title = "Delete task";
-
     actions.appendChild(deleteBtn);
 
     li.appendChild(left);
@@ -190,17 +220,20 @@ function updateCounter() {
     total + " tasks | " + completed + " completed | " + pending + " pending";
 }
 
+// 6. События 
 
+// отправка формы
 form.addEventListener("submit", function (event) {
   event.preventDefault();
   addTask(nameInput.value, descInput.value, dueInput.value);
 });
 
-
+// клики по списку
 list.addEventListener("click", function (event) {
   const target = event.target;
   const li = target.closest(".task-item");
   if (!li) return;
+
   const taskId = li.dataset.id;
 
   if (target.classList.contains("task-checkbox")) {
@@ -214,5 +247,25 @@ list.addEventListener("click", function (event) {
   }
 });
 
+// переключение фильтров
+filtersContainer.addEventListener("click", function (event) {
+  const btn = event.target.closest(".filter-button");
+  if (!btn) return;
 
+  const filter = btn.getAttribute("data-filter");
+  if (!filter) return;
+
+  // обновляем текущий фильтр
+  currentFilter = filter;
+
+  // подсветка активной кнопки
+  filterButtons.forEach(function (b) {
+    b.classList.toggle("filter-active", b === btn);
+  });
+
+  // перерисовать список
+  render();
+});
+
+// ------------ 7. Первый рендер ------------
 render();
