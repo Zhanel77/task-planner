@@ -1,0 +1,209 @@
+*, *::before, 
+*::after {
+    box-sizing: border-box;
+}
+
+body{
+    margin:0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f3f4f6;
+    color: #111827;
+}
+
+header {
+    max-width:800px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap:1rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 0.03em;
+}
+
+section {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+section h2{
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+/* ФОРМА ДОБАВЛЕНИЯ */
+#task-input form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+#task-input label {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+#task-name,
+#task-desc,
+#task-due {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+#task-desc {
+  min-height: 70px;
+  resize: vertical;
+}
+
+#task-name:focus,
+#task-desc:focus,
+#task-due:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+  border-color: #2563eb;
+}
+
+#task-input button[type="submit"] {
+  justify-self: flex-start;
+  margin-top: 0.3rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.6rem;
+  border: none;
+  font-size: 0.95rem;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+#task-input button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+#task-input button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* СПИСОК ЗАДАЧ */
+#task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.task-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0.4rem;
+  border-radius: 0.6rem;
+  align-items: flex-start;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.task-item + .task-item {
+  margin-top: 0.35rem;
+}
+
+.task-item:hover {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+/* Левая колонка: чекбокс */
+.task-left {
+  padding-top: 0.25rem;
+}
+
+.task-checkbox {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Правая колонка: текст */
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-weight: 500;
+  margin-right: 0.5rem;
+  word-wrap: break-word;
+}
+
+.task-desc {
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+  white-space: pre-wrap;
+}
+
+.task-meta {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* Кнопка удаления */
+.task-actions {
+  display: flex;
+  align-items: flex-start;
+}
+
+.task-delete {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.4rem;
+  color: #6b7280;
+}
+
+.task-delete:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ВЫПОЛНЕННАЯ ЗАДАЧА */
+.task-completed .task-title {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.task-completed .task-desc {
+  color: #9ca3af;
+}
+
+/* ПУСТОЙ СПИСОК */
+#task-list-section p.empty-message {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* FOOTER */
+footer {
+  padding-top: 0;
+  padding-bottom: 1.5rem;
+}
+
+#status-bar {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
