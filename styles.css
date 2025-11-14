@@ -113,10 +113,6 @@ section h2{
   cursor: grab;
 }
 
-.task-item.dragging {
-  opacity: 0.5;
-}
-
 .task-item.drag-over {
   outline: 2px dashed #2563eb;
   outline-offset: 2px;
@@ -212,6 +208,45 @@ section h2{
   margin-top: 0.5rem;
   font-size: 0.9rem;
   color: #6b7280;
+}
+/* Панель массовых действий */
+#bulk-actions {
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#bulk-actions button {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+#bulk-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#bulk-actions button:not(:disabled):hover {
+  background: #e5e7eb;
+}
+
+/* Подсветка выбранной задачи */
+.task-selected {
+  background: #dbeafe;
+  border-color: #60a5fa;
+}
+
+.task-selected:hover {
+  background: #bfdbfe;
+}
+
+.task-item.dragging {
+  opacity: 0.5;
 }
 
 /* FOOTER */
