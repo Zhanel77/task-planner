@@ -7,24 +7,31 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>        
-        <h1>Task Planner</h1>
+   <header class="glass-card">
+        <div class="header-inner">
+            <h1>Task Planner</h1>
+            <span class="tagline">Plan today, succeed tomorrow</span>
+        </div>
     </header>
+
     <main id="app" aria-live="polite">
         <section id="task-input">
             <h2>Add New Task</h2>
-            <form id="task-form">
-                <label for="task-name">Task Name:</label>
-                <input type="text" id="task-name" name="task-name" required>
-                
-                <label for="task-desc">Description:</label>
-                <textarea id="task-desc" name="task-desc"></textarea>
-                
-                <label for="task-due">Due Date:</label>
-                <input type="date" id="task-due" name="task-due">
-                
+        <form id="task-form">
+            <label for="task-name">Task Name:</label>
+            <input type="text" id="task-name" name="task-name" required>
+
+            <label for="task-desc">Description:</label>
+            <textarea id="task-desc" name="task-desc"></textarea>
+
+            <div class="form-row-inline">
+                <div style="flex: 1;">
+                    <label for="task-due">Due Date:</label>
+                    <input type="date" id="task-due" name="task-due">
+                </div>
                 <button type="submit">Add Task</button>
-            </form>
+            </div>
+        </form>
         </section>
 
         <section id="task-list-section">
@@ -55,9 +62,7 @@
                 <button id="bulk-clear" type="button" disabled>Clear selection</button>
             </div>
 
-            <ul id="task-list">
-                
-            </ul>
+            <ul id="task-list"></ul>
         </section>
     </main>
     <footer>
