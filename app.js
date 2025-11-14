@@ -1,10 +1,8 @@
-// app.js
-
 // Ключи для localStorage
 const STORAGE_KEY = "task-planner";
 const SORT_STORAGE_KEY = "taskSort";
 
-// ------------ 1. Состояние ------------
+// 1. Состояние 
 
 let tasks = loadTasks();
 
@@ -18,7 +16,7 @@ let lastSelectedIndex = null;    // последний индекс для Shift
 
 let draggingTaskId = null;       // drag & drop
 
-// ------------ 2. DOM-элементы ------------
+// 2. DOM-элементы 
 
 const form = document.getElementById("task-form");
 const nameInput = document.getElementById("task-name");
@@ -41,7 +39,7 @@ const bulkUncompleteBtn = document.getElementById("bulk-uncomplete");
 const bulkDeleteBtn = document.getElementById("bulk-delete");
 const bulkClearBtn = document.getElementById("bulk-clear");
 
-// ------------ 3. localStorage ------------
+// 3. localStorage 
 
 function loadTasks() {
   try {
@@ -101,7 +99,7 @@ function loadSortSettings() {
   }
 }
 
-// ------------ 4. Операции над задачами ------------
+// 4. Операции над задачами 
 
 function addTask(name, desc, dueDate) {
   const trimmedName = name.trim();
@@ -242,7 +240,7 @@ function startEditTask(taskId) {
   nameInput.focus();
 }
 
-// ------------ 5. Фильтрация + сортировка ------------
+// 5. Фильтрация + сортировка 
 
 function getVisibleTasksSorted() {
   const filtered = tasks.filter(function (task) {
@@ -288,7 +286,7 @@ function getVisibleTasksSorted() {
   return filtered;
 }
 
-// ------------ 6. Рендер ------------
+// 6. Рендер 
 
 function render() {
   list.innerHTML = "";
@@ -370,7 +368,7 @@ function render() {
     const editBtn = document.createElement("button");
     editBtn.type = "button";
     editBtn.className = "task-edit";
-    editBtn.textContent = "✏️";
+    editBtn.textContent = "🖊";
     editBtn.title = "Edit task";
     actions.appendChild(editBtn);
 
@@ -408,7 +406,7 @@ function updateCounter() {
     total + " tasks | " + completed + " completed | " + pending + " pending";
 }
 
-// ------------ 7. Множественный выбор ------------
+// 7. Множественный выбор 
 
 function handleItemSelection(taskId, event) {
   const visible = getVisibleTasksSorted();
@@ -667,7 +665,7 @@ bulkUncompleteBtn.addEventListener("click", bulkUncomplete);
 bulkDeleteBtn.addEventListener("click", bulkDelete);
 bulkClearBtn.addEventListener("click", clearSelection);
 
-// ------------ 10. Инициализация ------------
+// 10. Инициализация 
 
 loadSortSettings();
 render();
