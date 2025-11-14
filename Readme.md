@@ -1,87 +1,87 @@
 ## Task-planner
 
-📘 Task Planner — Browser-based Productivity App
+## 📘 Task Planner — Browser-based Productivity App
 
 A modern, glassmorphism-styled task management application built using vanilla HTML, CSS, and JavaScript, without any external libraries.
 The app allows users to add, edit, organize, filter, sort, and manipulate tasks — with full support for drag-and-drop, multi-selection, browser storage, and URL state synchronization.
 
-✨ Features Overview
+## ✨ Features Overview
 ✔ Add / Edit / Delete Tasks
 
-Users can create tasks with:
+- Users can create tasks with:
 
-Title
+- Title
 
-Description
+- Description
 
-Optional due date
+- Optional due date
 
-Tasks can be edited or deleted at any time.
+- Tasks can be edited or deleted at any time.
 
 ✔ Mark Tasks as Completed
 
-Each task has a checkbox that toggles its completion state.
+- Each task has a checkbox that toggles its completion state.
 
 ✔ Task Filtering
 
-Filters available:
+***Filters available:***
 
-All
+- All
 
-Pending
+- Pending
 
-Completed
+- Completed
 
-The filter state is stored in the URL.
+-  filter state is stored in the URL.
 
 ✔ Sorting Options
 
-Tasks can be sorted by:
+- Tasks can be sorted by:
 
-Name (A → Z)
+- Name (A → Z)
 
-Creation date
+- Creation date
 
-Status
+- Status
 
-Manual order
+- Manual order
 
-Sorting state also syncs to the URL.
+- Sorting state also syncs to the URL.
 
 ✔ Drag & Drop Reordering
 
-Users can manually reorder tasks by dragging them.
+- Users can manually reorder tasks by dragging them.
 The new order is saved in localStorage and restored on reload.
 
 ✔ Multi-Selection Mode (Gmail-style)
 
-Hold Shift and click another task:
+- Hold Shift and click another task:
 
-Selects the entire range between two tasks
+- Selects the entire range between two tasks
 
-Selected tasks can be edited together using bulk actions:
+- Selected tasks can be edited together using bulk actions:
 
-Bulk actions include:
+## Bulk actions include:
 
-Mark as completed
+- Mark as completed
 
-Mark as pending
+- Mark as pending
 
-Delete selected
+- Delete selected
 
-Clear selection
+- Clear selection
 
-The list of selected IDs is stored in the URL.
+- The list of selected IDs is stored in the URL.
 
 ✔ Persistent Storage (LocalStorage)
 
-All tasks and their order are saved automatically.
+- All tasks and their order are saved automatically.
 Returning to the app restores the entire state.
 
 ✔ URL State Synchronization
 
-The URL updates dynamically to reflect the app's state:
-
+***The URL updates dynamically to reflect the app's state:***
+```bash
 ?filter=...
 
 &sort=...
@@ -89,59 +89,60 @@ The URL updates dynamically to reflect the app's state:
 &dir=...
 
 &selected=...
-
+```
 This allows:
 
-Sharing the same application state via URL
+- Sharing the same application state via URL
 
-Bookmarking exact views and filters
+- Bookmarking exact views and filters
 
 ✔ Modern Glassmorphism UI
 
-The interface uses a custom CSS design featuring:
+***The interface uses a custom CSS design featuring:***
 
-Frosted glass panels
+- Frosted glass panels
 
-Soft shadows
+- Soft shadows
 
-Gradient backgrounds
+- Gradient backgrounds
 
-Smooth animations
+- Smooth animations
 
-Center-aligned layout
+- Center-aligned layout
 
-Fixed status bar
+- Fixed status bar
 
-Responsive layout for mobile
+- Responsive layout for mobile
 
-🛠 Technologies Used
+## 🛠 Technologies Used
 
-HTML5
+1. HTML5
 
-CSS3 (Glassmorphism, flex, grid, responsiveness)
+2. CSS3 (Glassmorphism, flex, grid, responsiveness)
 
-Vanilla JavaScript (ES6)
+3. Vanilla JavaScript (ES6)
 
-DOM manipulation
+4. DOM manipulation
 
-LocalStorage API
+5. LocalStorage API
 
-Drag & Drop API
+6. Drag & Drop API
 
-URLSearchParams API
+7. URLSearchParams API
 
-Event handling
+8. Event handling
 
-No external libraries or frameworks.
+9. No external libraries or frameworks.
 
-📂 Project Structure
+## 📂 Project Structure
+```bash
 task-planner/
 │
 ├── index.html       # Main UI layout
 ├── styles.css       # Glass UI design
 ├── app.js           # Core application logic
 └── README.md        # Documentation
-
+```
 🚀 How to Run
 
 Download or clone the project:
