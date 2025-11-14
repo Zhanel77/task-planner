@@ -103,6 +103,23 @@ section h2{
   padding: 0;
   margin: 0.5rem 0 0;
 }
+/* Drag & Drop стили */
+.task-item {
+  cursor: default;
+}
+
+.task-item[draggable="true"] {
+  cursor: grab;
+}
+
+.task-item.dragging {
+  opacity: 0.5;
+}
+
+.task-item.drag-over {
+  outline: 2px dashed #2563eb;
+  outline-offset: 2px;
+}
 
 .task-item {
   display: flex;
