@@ -256,10 +256,10 @@ footer {
 }
 
 #status-bar {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #63656b;
   padding-top: 0.6rem;
-  font-size: 0.85rem;
-  color: #4b5563;
+  font-size: 17px;
+  color: #0d0f0c;
 }
 
 #filters {

@@ -1,8 +1,10 @@
+// app.js
+
 // Ключи для localStorage
 const STORAGE_KEY = "task-planner";
 const SORT_STORAGE_KEY = "taskSort";
 
-// 1. Состояние 
+// ------------ 1. Состояние ------------
 
 let tasks = loadTasks();
 
@@ -16,7 +18,7 @@ let lastSelectedIndex = null;    // последний индекс для Shift
 
 let draggingTaskId = null;       // drag & drop
 
-// 2. DOM-элементы 
+// ------------ 2. DOM-элементы ------------
 
 const form = document.getElementById("task-form");
 const nameInput = document.getElementById("task-name");
@@ -39,7 +41,7 @@ const bulkUncompleteBtn = document.getElementById("bulk-uncomplete");
 const bulkDeleteBtn = document.getElementById("bulk-delete");
 const bulkClearBtn = document.getElementById("bulk-clear");
 
-// 3. localStorage 
+// ------------ 3. localStorage ------------
 
 function loadTasks() {
   try {
@@ -91,15 +93,70 @@ function loadSortSettings() {
     const obj = JSON.parse(raw);
     if (obj.sort) currentSort = obj.sort;
     if (obj.dir) currentSortDir = obj.dir;
-
-    sortSelect.value = currentSort;
-    sortDirSelect.value = currentSortDir;
   } catch (e) {
     console.error("Error loading sort settings:", e);
   }
 }
 
-// 4. Операции над задачами 
+// ------------ 4. URL-состояние ------------
+
+function loadStateFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+
+    const f = params.get("filter");
+    if (f === "all" || f === "pending" || f === "completed") {
+      currentFilter = f;
+    }
+
+    const s = params.get("sort");
+    if (s === "manual" || s === "created" || s === "name" || s === "status") {
+      currentSort = s;
+    }
+
+    const d = params.get("dir");
+    if (d === "asc" || d === "desc") {
+      currentSortDir = d;
+    }
+
+    const sel = params.get("selected");
+    if (sel) {
+      selectedTaskIds = sel.split(",").filter(Boolean);
+    }
+  } catch (e) {
+    console.error("Error loading state from URL:", e);
+  }
+}
+
+function syncUrl() {
+  try {
+    const params = new URLSearchParams();
+
+    if (currentFilter !== "all") {
+      params.set("filter", currentFilter);
+    }
+    if (currentSort !== "manual") {
+      params.set("sort", currentSort);
+    }
+    if (currentSortDir !== "asc") {
+      params.set("dir", currentSortDir);
+    }
+    if (selectedTaskIds.length > 0) {
+      params.set("selected", selectedTaskIds.join(","));
+    }
+
+    const query = params.toString();
+    const newUrl = query
+      ? window.location.pathname + "?" + query
+      : window.location.pathname;
+
+    window.history.replaceState(null, "", newUrl);
+  } catch (e) {
+    console.error("Error syncing URL state:", e);
+  }
+}
+
+// ------------ 5. Операции над задачами ------------
 
 function addTask(name, desc, dueDate) {
   const trimmedName = name.trim();
@@ -210,7 +267,6 @@ function deleteTask(taskId) {
     return task.id !== taskId;
   });
 
-  // если удалили редактируемую
   if (editingTaskId === taskId) {
     editingTaskId = null;
     form.reset();
@@ -236,11 +292,11 @@ function startEditTask(taskId) {
   dueInput.value = task.dueDate || "";
 
   submitBtn.textContent = "Save changes";
-  submitBtn.style.background = "#10b981"; // зелёная
+  submitBtn.style.background = "#10b981";
   nameInput.focus();
 }
 
-// 5. Фильтрация + сортировка 
+// ------------ 6. Фильтрация + сортировка ------------
 
 function getVisibleTasksSorted() {
   const filtered = tasks.filter(function (task) {
@@ -286,7 +342,7 @@ function getVisibleTasksSorted() {
   return filtered;
 }
 
-// 6. Рендер 
+// ------------ 7. Рендер ------------
 
 function render() {
   list.innerHTML = "";
@@ -394,6 +450,7 @@ function render() {
 
   updateCounter();
   updateBulkButtons();
+  syncUrl(); // <--- обновляем URL каждый раз при рендере
 }
 
 function updateCounter() {
@@ -406,7 +463,7 @@ function updateCounter() {
     total + " tasks | " + completed + " completed | " + pending + " pending";
 }
 
-// 7. Множественный выбор 
+// ------------ 8. Множественный выбор ------------
 
 function handleItemSelection(taskId, event) {
   const visible = getVisibleTasksSorted();
@@ -421,9 +478,8 @@ function handleItemSelection(taskId, event) {
     const idsInRange = visible.slice(start, end + 1).map(function (t) {
       return t.id;
     });
-    selectedTaskIds = idsInRange.slice(); // Gmail-style: берём диапазон
+    selectedTaskIds = idsInRange.slice();
   } else {
-    // простой клик — выделяем только эту задачу
     selectedTaskIds = [taskId];
     lastSelectedIndex = idx;
   }
@@ -522,14 +578,13 @@ function normalizeSelectionAfterChange() {
   }
 }
 
-// 8. Drag & Drop
+// ------------ 9. Drag & Drop ------------
 
 function handleDragStart(event) {
   const li = event.currentTarget;
   draggingTaskId = li.dataset.id;
   li.classList.add("dragging");
 
-  // если сортировка была не manual — переключаемся в manual
   if (currentSort !== "manual") {
     currentSort = "manual";
     currentSortDir = "asc";
@@ -590,9 +645,8 @@ function saveOrderFromDom() {
   render();
 }
 
-//9. События 
+// ------------ 10. События ------------
 
-// отправка формы
 form.addEventListener("submit", function (event) {
   event.preventDefault();
   if (editingTaskId) {
@@ -602,7 +656,6 @@ form.addEventListener("submit", function (event) {
   }
 });
 
-// клики по списку (toggle, edit, delete, selection)
 list.addEventListener("click", function (event) {
   const target = event.target;
   const li = target.closest(".task-item");
@@ -625,11 +678,10 @@ list.addEventListener("click", function (event) {
     return;
   }
 
-  // клик по задаче (фон/текст) — выбор
+  // выбор задачи (фон/текст)
   handleItemSelection(taskId, event);
 });
 
-// фильтры
 filtersContainer.addEventListener("click", function (event) {
   const btn = event.target.closest(".filter-button");
   if (!btn) return;
@@ -646,7 +698,6 @@ filtersContainer.addEventListener("click", function (event) {
   render();
 });
 
-// сортировка
 sortSelect.addEventListener("change", function () {
   currentSort = sortSelect.value;
   saveSortSettings();
@@ -659,13 +710,22 @@ sortDirSelect.addEventListener("change", function () {
   render();
 });
 
-// bulk-действия
 bulkCompleteBtn.addEventListener("click", bulkComplete);
 bulkUncompleteBtn.addEventListener("click", bulkUncomplete);
 bulkDeleteBtn.addEventListener("click", bulkDelete);
 bulkClearBtn.addEventListener("click", clearSelection);
 
-// 10. Инициализация 
+// 11. Инициализация 
 
 loadSortSettings();
+loadStateFromUrl();
+
+// синхронизация UI с состоянием
+filterButtons.forEach(function (b) {
+  const val = b.getAttribute("data-filter");
+  b.classList.toggle("filter-active", val === currentFilter);
+});
+sortSelect.value = currentSort;
+sortDirSelect.value = currentSortDir;
+
 render();
