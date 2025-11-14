@@ -412,11 +412,25 @@ function handleDragStart(event) {
   draggingTaskId = li.dataset.id;
   li.classList.add("dragging");
 
+  // Если сейчас выбрана другая сортировка — переключаемся в manual
+  if (currentSort !== "manual") {
+    currentSort = "manual";
+    currentSortDir = "asc";
+
+    // Обновляем селекты в UI
+    sortSelect.value = "manual";
+    sortDirSelect.value = "asc";
+
+    // Сохраняем настройки сортировки
+    saveSortSettings();
+  }
+
   if (event.dataTransfer) {
     event.dataTransfer.effectAllowed = "move";
     event.dataTransfer.setData("text/plain", draggingTaskId);
   }
 }
+
 
 function handleDragOver(event) {
   event.preventDefault(); // чтобы drop сработал
@@ -471,7 +485,6 @@ function saveOrderFromDom() {
 }
 
 // 9. Обработчики событий 
-
 // отправка формы
 form.addEventListener("submit", function (event) {
   event.preventDefault();
