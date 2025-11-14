@@ -168,7 +168,7 @@ function deleteTask(taskId) {
 
   saveTasks();
   render();
-  
+
   if (editingTaskId === taskId) {
     editingTaskId = null;
     form.reset();
@@ -233,53 +233,6 @@ function startEditTask(taskId) {
 }
 
 
-// переупорядочивание по drag & drop
-function moveTask(fromId, toId) {
-  if (fromId === toId) return;
-
-  // переключаем сортировку в manual, если была другая
-  if (currentSort !== "manual") {
-    currentSort = "manual";
-    currentSortDir = "asc";
-    sortSelect.value = "manual";
-    sortDirSelect.value = "asc";
-    saveSortSettings();
-  }
-
-  // получаем массив ids в текущем порядке (после сортировки и фильтра)
-  const visibleTasks = getVisibleTasksSorted();
-
-  const fromIndex = visibleTasks.findIndex(function (t) {
-    return t.id === fromId;
-  });
-  const toIndex = visibleTasks.findIndex(function (t) {
-    return t.id === toId;
-  });
-
-  if (fromIndex === -1 || toIndex === -1) return;
-
-  // переставляем элемент в видимом списке
-  const [moved] = visibleTasks.splice(fromIndex, 1);
-  visibleTasks.splice(toIndex, 0, moved);
-
-  // теперь нам нужно перенести этот порядок обратно в tasks
-  // идея: берём видимые ids и обновляем их order последовательно
-  visibleTasks.forEach(function (task, index) {
-    const original = tasks.find(function (t) {
-      return t.id === task.id;
-    });
-    if (original) {
-      original.order = index;
-    }
-  });
-
-  // для невидимых (отфильтрованных) просто оставляем их order как есть,
-  // но можно сдвинуть их дальше по списку, если хочется
-  // (не обязательно)
-
-  saveTasks();
-  render();
-}
 
 //6. Помощник: фильтрация + сортировка 
 
@@ -422,7 +375,7 @@ function render() {
     const editBtn = document.createElement("button");
     editBtn.type = "button";
     editBtn.className = "task-edit";
-    editBtn.textContent = "✏️";
+    editBtn.textContent = "🖌";
     editBtn.title = "Edit task";
     actions.appendChild(editBtn);
     actions.appendChild(deleteBtn);
@@ -454,7 +407,6 @@ function updateCounter() {
 }
 
 // 8. Drag & Drop handlers 
-
 function handleDragStart(event) {
   const li = event.currentTarget;
   draggingTaskId = li.dataset.id;
@@ -467,39 +419,55 @@ function handleDragStart(event) {
 }
 
 function handleDragOver(event) {
-  event.preventDefault(); // нужно, иначе drop не сработает
-  const li = event.currentTarget;
+  event.preventDefault(); // чтобы drop сработал
 
-  // подсветка цели
-  const allItems = list.querySelectorAll(".task-item");
-  allItems.forEach(function (item) {
-    item.classList.remove("drag-over");
-  });
-  li.classList.add("drag-over");
+  const li = event.currentTarget;
+  const draggingEl = list.querySelector(".dragging");
+  if (!draggingEl || draggingEl === li) return;
+
+  // Определяем: вставлять ПЕРЕД или ПОСЛЕ элемента по позиции мышки
+  const rect = li.getBoundingClientRect();
+  const offset = event.clientY - rect.top;
+  const half = rect.height / 2;
+
+  if (offset < half) {
+    // мышка в верхней половине — вставляем перед
+    list.insertBefore(draggingEl, li);
+  } else {
+    // мышка в нижней половине — вставляем после
+    list.insertBefore(draggingEl, li.nextSibling);
+  }
 }
 
 function handleDrop(event) {
   event.preventDefault();
-  const li = event.currentTarget;
-  li.classList.remove("drag-over");
-
-  const targetId = li.dataset.id;
-  const sourceId =
-    draggingTaskId ||
-    (event.dataTransfer && event.dataTransfer.getData("text/plain"));
-
-  if (!sourceId || !targetId) return;
-
-  moveTask(sourceId, targetId);
-  draggingTaskId = null;
+  // после drop просто сохраняем порядок из DOM
+  saveOrderFromDom();
 }
 
 function handleDragEnd() {
-  draggingTaskId = null;
-  const allItems = list.querySelectorAll(".task-item");
-  allItems.forEach(function (item) {
-    item.classList.remove("dragging", "drag-over");
+  const draggingEl = list.querySelector(".dragging");
+  if (draggingEl) {
+    draggingEl.classList.remove("dragging");
+  }
+  saveOrderFromDom();
+}
+
+function saveOrderFromDom() {
+  const items = list.querySelectorAll(".task-item");
+
+  items.forEach(function (li, index) {
+    const id = li.dataset.id;
+    const task = tasks.find(function (t) {
+      return t.id === id;
+    });
+    if (task) {
+      task.order = index; // новый порядок по DOM
+    }
   });
+
+  saveTasks();
+  render();
 }
 
 // 9. Обработчики событий 
