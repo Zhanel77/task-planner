@@ -431,7 +431,6 @@ function handleDragStart(event) {
   }
 }
 
-
 function handleDragOver(event) {
   event.preventDefault(); // чтобы drop сработал
 
