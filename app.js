@@ -57,7 +57,7 @@ function loadTasks() {
 
     return parsed;
   } catch (e) {
-    console.error("Error loading tasks:", e);
+    //console.error("Error loading tasks:", e);
     return [];
   }
 }
@@ -66,7 +66,7 @@ function saveTasks() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
   } catch (e) {
-    console.error("Error saving tasks:", e);
+    //console.error("Error saving tasks:", e);
   }
 }
 
@@ -80,7 +80,7 @@ function saveSortSettings() {
       })
     );
   } catch (e) {
-    console.error("Error saving sort settings:", e);
+    //console.error("Error saving sort settings:", e);
   }
 }
 
@@ -92,7 +92,7 @@ function loadSortSettings() {
     if (obj.sort) currentSort = obj.sort;
     if (obj.dir) currentSortDir = obj.dir;
   } catch (e) {
-    console.error("Error loading sort settings:", e);
+    //console.error("Error loading sort settings:", e);
   }
 }
 
@@ -122,7 +122,7 @@ function loadStateFromUrl() {
       selectedTaskIds = sel.split(",").filter(Boolean);
     }
   } catch (e) {
-    console.error("Error loading state from URL:", e);
+    //console.error("Error loading state from URL:", e);
   }
 }
 
@@ -150,7 +150,7 @@ function syncUrl() {
 
     window.history.replaceState(null, "", newUrl);
   } catch (e) {
-    console.error("Error syncing URL state:", e);
+    //console.error("Error syncing URL state:", e);
   }
 }
 
