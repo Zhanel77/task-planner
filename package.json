@@ -1,0 +1,22 @@
+{
+  "name": "task-planner",
+  "version": "1.0.0",
+  "description": "A modern, glassmorphism-styled task management application built using vanilla HTML, CSS, and JavaScript, without any external libraries.\r The app allows users to add, edit, organize, filter, sort, and manipulate tasks — with full support for drag-and-drop, multi-selection, browser storage, and URL state synchronization.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@git.platform.alem.school:zhkuandyk/task-planner.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0"
+  }
+}

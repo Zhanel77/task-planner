@@ -1,5 +1,3 @@
-// app.js
-
 // Ключи для localStorage
 const STORAGE_KEY = "task-planner";
 const SORT_STORAGE_KEY = "taskSort";
