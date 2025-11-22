@@ -179,26 +179,19 @@ Synchronizes filter/sort/selection states with the URL using:
 URLSearchParams
 history.replaceState()
 
-🔒 Browser Requirements
+***🔒 Browser Requirements***
 
 Chrome
-
 Firefox
-
-Edge
-
 Safari
 
-The application includes:
+***The application includes:***
 
-No errors in console
-
-Valid W3C HTML
-
-Valid W3C CSS
-
-ESLint-friendly JavaScript
+- No errors in console
+- Valid W3C HTML
+- Valid W3C CSS
+- ESLint-friendly JavaScript
 
 🙌 Author
-Kuandyk Zhanel
-Alem school project
+- Kuandyk Zhanel
+- Alem school project
